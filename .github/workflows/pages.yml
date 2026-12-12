@@ -17,7 +17,7 @@ jobs:
       - name: Start API
         run: |
           docker compose up -d --build
-          curl --retry 10 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:5190/health
+          curl --retry 10 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:5190/health
       - run: node --test tests/*.test.mjs
       - name: Build browser demo and export API contract
         run: |
