@@ -121,8 +121,22 @@ function render() {
     "/api/generate?" + params + "&format=" + (view === "json" ? "json" : "csv");
   for (const id of ["copy", "save", "curl"]) $(id).disabled = false;
 }
-async function run() {
+function randomize() {
+  const old = Number($("seed").value);
+  let seed;
+  do {
+    seed = crypto.getRandomValues(new Uint32Array(1))[0] % 1000000;
+  } while (seed === old);
+  $("seed").value = seed;
+}
+function updateHint() {
+  $("hint").textContent = $("fixed").checked
+    ? "A mesma semente repete os dados para a mesma configuração."
+    : "Cada clique sorteia uma nova semente. Até 1.000 registros.";
+}
+async function run({ fresh = false, notify = false } = {}) {
   if (!$("settings").reportValidity() || !selected().length) return;
+  if (fresh) randomize();
   request?.abort();
   const current = new AbortController();
   request = current;
@@ -146,15 +160,30 @@ async function run() {
       rows = await response.json();
     }
     if (current.signal.aborted) return;
+    const json = JSON.stringify(rows, null, 2);
+    const unchanged = result?.json === json;
     result = {
       name,
       label,
       rows,
       params,
-      json: JSON.stringify(rows, null, 2),
+      json,
       csv: csv(rows),
     };
     render();
+    if (notify) {
+      const summary =
+        count === 1 ? "1 registro gerado." : count + " registros gerados.";
+      toast(
+        summary +
+          ($("fixed").checked
+            ? " Semente fixa: " + seed + "."
+            : unchanged
+              ? " Os campos selecionados retornaram os mesmos valores."
+              : ""),
+      );
+    }
+    return true;
   } catch {
     if (!current.signal.aborted)
       $("error").textContent =
@@ -196,20 +225,24 @@ for (const button of $("tabs").children)
     view = button.dataset.view;
     render();
   };
-$("settings").oninput = () => {
+$("settings").oninput = (event) => {
+  if (event.target === $("seed")) $("fixed").checked = true;
+  updateHint();
+  if (event.target === $("fixed")) return;
+  if (!catalog) return;
   request?.abort();
   markChanges();
   fieldCount();
 };
 $("settings").onsubmit = async (e) => {
   e.preventDefault();
-  await run();
-  if (matchMedia("(max-width:800px)").matches && !$("error").textContent)
+  const success = await run({ fresh: !$("fixed").checked, notify: true });
+  if (success && matchMedia("(max-width:800px)").matches)
     $("output").parentElement.scrollIntoView({ block: "start" });
 };
 $("shuffle").onclick = () => {
-  $("seed").value = crypto.getRandomValues(new Uint32Array(1))[0] >>> 1;
-  run();
+  randomize();
+  run({ notify: true });
 };
 try {
   catalog = await (await fetch("./catalog.json")).json();

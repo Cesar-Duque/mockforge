@@ -6,8 +6,8 @@
     <meta name="mode" content="api" />
     <title>MockForge · Gerador de dados fictícios</title>
     <link rel="icon" href="./mark.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="app.mjs"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script type="module" src="app.mjs?v=2"></script>
   </head>
   <body>
     <header>
@@ -77,8 +77,11 @@
                   <svg><use href="#dice" /></svg></button></span
             ></label>
           </div>
-          <p class="hint">
-            Até 1.000 registros. Repita a semente para gerar os mesmos dados.
+          <label class="lock"
+            ><input type="checkbox" id="fixed" /> Fixar semente</label
+          >
+          <p class="hint" id="hint">
+            Cada clique sorteia uma nova semente. Até 1.000 registros.
           </p>
           <fieldset>
             <legend>Campos <span id="total"></span></legend>

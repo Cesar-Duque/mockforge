@@ -10,7 +10,7 @@ Generate repeatable Brazilian Portuguese test fixtures with a .NET 10 API or dir
 
 ## Uso rápido
 
-Na [versão pública](https://cesar-duque.github.io/mockforge/), escolha usuários, empresas, produtos ou pedidos. Ajuste a quantidade e os campos, depois clique em **Gerar dados**. O botão de dado sorteia uma nova semente.
+Na [versão pública](https://cesar-duque.github.io/mockforge/), escolha usuários, empresas, produtos ou pedidos. Ajuste a quantidade e os campos, depois clique em **Gerar dados**. Cada clique em **Gerar dados** sorteia uma nova semente por padrão. Para repetir o resultado, marque **Fixar semente**. Digitar uma semente também ativa essa opção. O botão de dado sorteia uma nova semente mesmo no modo fixo.
 
 O navegador exibe até 100 linhas. **Copiar** e **Baixar** incluem todos os registros solicitados, até 1.000. A aba Tabela exporta CSV. Para testar os comandos cURL ou o Swagger, inicie a API local.
 
