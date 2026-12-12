@@ -1,0 +1,46 @@
+name: Verify and publish demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Start API
+        run: |
+          docker compose up -d --build
+          curl --retry 10 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:5190/health
+      - run: node --test tests/*.test.mjs
+      - name: Build browser demo and export API contract
+        run: |
+          cp -r src/wwwroot dist
+          sed -i 's/content="api"/content="demo"/' dist/index.html
+          grep -q 'content="demo"' dist/index.html
+          curl -fsS http://127.0.0.1:5190/swagger/v1/swagger.json -o dist/openapi.json
+      - if: always()
+        run: docker compose down
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

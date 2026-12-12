@@ -1,0 +1,191 @@
+{
+  "schemas": {
+    "users": [
+      "id",
+      "name",
+      "email",
+      "city",
+      "role",
+      "active"
+    ],
+    "companies": [
+      "id",
+      "company",
+      "industry",
+      "city",
+      "employees",
+      "website"
+    ],
+    "products": [
+      "id",
+      "sku",
+      "product",
+      "category",
+      "price",
+      "stock"
+    ],
+    "orders": [
+      "id",
+      "order",
+      "customer",
+      "date",
+      "total",
+      "status"
+    ]
+  },
+  "first": [
+    "Ana",
+    "Caio",
+    "Júlia",
+    "Bruno",
+    "Marina",
+    "Rafael",
+    "Helena",
+    "Miguel",
+    "Iara",
+    "Felipe",
+    "Letícia",
+    "Mateus",
+    "Bianca",
+    "Luan",
+    "Clara",
+    "Lucas",
+    "Alice",
+    "João",
+    "Cecília",
+    "Pedro",
+    "Gabi",
+    "José",
+    "Lívia",
+    "Enzo"
+  ],
+  "last": [
+    "Leite",
+    "Alves",
+    "Freitas",
+    "Correia",
+    "Nunes",
+    "Santos",
+    "Pinheiro",
+    "Costa",
+    "Silva",
+    "Lima",
+    "Souza",
+    "Rocha",
+    "Martins",
+    "Ferreira",
+    "Ribeiro",
+    "Barros",
+    "Campos",
+    "Melo",
+    "Dias",
+    "Teixeira",
+    "Ramos",
+    "Moreira"
+  ],
+  "city": [
+    "São Paulo",
+    "Vitória",
+    "Curitiba",
+    "Recife",
+    "Salvador",
+    "Campinas",
+    "Belém",
+    "Florianópolis",
+    "Rio de Janeiro",
+    "Manaus",
+    "Goiânia",
+    "Porto Alegre",
+    "Belo Horizonte",
+    "Fortaleza"
+  ],
+  "role": [
+    "Analista",
+    "Designer",
+    "Gerente",
+    "Desenvolvedor",
+    "Editor",
+    "Assistente"
+  ],
+  "brand": [
+    "Aurora",
+    "Cobalto",
+    "Horizonte",
+    "Órbita",
+    "Ponte",
+    "Vereda",
+    "Polo",
+    "Delta",
+    "Solar",
+    "Arco",
+    "Vento",
+    "Alto"
+  ],
+  "suffix": [
+    "Digital",
+    "Labs",
+    "Grupo",
+    "Sistemas",
+    "Studio",
+    "Brasil",
+    "Tech",
+    "Sul"
+  ],
+  "industry": [
+    "Educação",
+    "Saúde",
+    "Varejo",
+    "Tecnologia",
+    "Transporte",
+    "Energia"
+  ],
+  "products": [
+    [
+      "Teclado mecânico",
+      "Informática"
+    ],
+    [
+      "Fone sem fio",
+      "Áudio"
+    ],
+    [
+      "Monitor 27\"",
+      "Informática"
+    ],
+    [
+      "Luminária de mesa",
+      "Casa"
+    ],
+    [
+      "Mochila urbana",
+      "Acessórios"
+    ],
+    [
+      "Garrafa térmica",
+      "Esporte"
+    ],
+    [
+      "Caderno A5",
+      "Papelaria"
+    ],
+    [
+      "Caixa de som",
+      "Áudio"
+    ],
+    [
+      "Cadeira ergonômica",
+      "Escritório"
+    ],
+    [
+      "Tênis de corrida",
+      "Esporte"
+    ]
+  ],
+  "status": [
+    "Pendente",
+    "Pago",
+    "Enviado",
+    "Entregue",
+    "Cancelado"
+  ]
+}

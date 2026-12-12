@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mode" content="api" />
+    <title>MockForge · Gerador de dados fictícios</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <img src="mark.svg" alt="" width="38" /><strong>MockForge</strong
+        ><span id="source">API local</span>
+        <a
+          id="docs"
+          href="./swagger/index.html"
+          target="_blank"
+          rel="noreferrer"
+          >Swagger ↗</a
+        >
+        <a href="https://github.com/Cesar-Duque/mockforge">GitHub ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Gerador de dados fictícios</h1>
+      <p>
+        Crie dados em português para testar suas APIs, preencher tabelas e
+        montar protótipos.
+      </p>
+      <div class="workspace">
+        <form id="settings">
+          <h2>Configuração</h2>
+          <fieldset>
+            <legend>Modelo de dados</legend>
+            <div id="models">
+              <button type="button" data-type="users">
+                <svg><use href="#user" /></svg>Usuários
+              </button>
+              <button type="button" data-type="companies">
+                <svg><use href="#building" /></svg>Empresas
+              </button>
+              <button type="button" data-type="products">
+                <svg><use href="#box" /></svg>Produtos
+              </button>
+              <button type="button" data-type="orders">
+                <svg><use href="#bag" /></svg>Pedidos
+              </button>
+            </div>
+          </fieldset>
+          <div class="numbers">
+            <label
+              >Quantidade<input
+                id="count"
+                type="number"
+                value="10"
+                min="1"
+                max="1000"
+                required
+            /></label>
+            <label
+              >Semente<span class="seed"
+                ><input
+                  id="seed"
+                  type="number"
+                  min="0"
+                  max="2147483647"
+                  value="42"
+                  required /><button
+                  title="Sortear semente"
+                  aria-label="Sortear semente"
+                  type="button"
+                  id="shuffle"
+                >
+                  <svg><use href="#dice" /></svg></button></span
+            ></label>
+          </div>
+          <p class="hint">
+            Até 1.000 registros. Repita a semente para gerar os mesmos dados.
+          </p>
+          <fieldset>
+            <legend>Campos <span id="total"></span></legend>
+            <div id="fields"></div>
+          </fieldset>
+          <button id="generate" type="submit">
+            <svg><use href="#spark" /></svg>Gerar dados
+          </button>
+          <p id="error" role="alert"></p>
+        </form>
+        <div class="result">
+          <section class="editor">
+            <div class="tools">
+              <div id="tabs">
+                <button data-view="json">JSON</button
+                ><button data-view="table">Tabela</button
+                ><button data-view="csv">CSV</button>
+              </div>
+              <button id="copy">
+                <svg><use href="#copyIcon" /></svg>Copiar</button
+              ><button id="save">
+                <svg><use href="#down" /></svg>Baixar
+              </button>
+            </div>
+            <div id="output" tabindex="0" aria-label="Dados gerados"></div>
+            <div class="foot">
+              <span id="info" role="status">Carregando…</span
+              ><span id="size"></span>
+            </div>
+          </section>
+          <section class="endpoint">
+            <div>
+              <h2>Requisição da API</h2>
+              <button id="curl">
+                <svg><use href="#copyIcon" /></svg>Copiar cURL
+              </button>
+            </div>
+            <div><b>GET</b><code id="path"></code></div>
+            <p id="note"></p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        Dados sintéticos · Nomes são combinações aleatórias e os e-mails usam
+        example.com.
+      </footer>
+    </main>
+    <aside id="toast" role="status" hidden></aside>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <defs>
+        <symbol id="user" viewBox="0 0 24 24">
+          <circle cx="10" cy="7" r="4" />
+          <path d="M2 21v-2q0-5 8-5t8 5v2M17 4q6 3 0 7m2 4q4 1 3 6" />
+        </symbol>
+        <symbol id="building" viewBox="0 0 24 24">
+          <path d="M2 21h20M5 21V3h10v18m0-12h5v12M9 7h2m-2 4h2m-2 4h2" />
+        </symbol>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 5l9 5" />
+        </symbol>
+        <symbol id="bag" viewBox="0 0 24 24">
+          <path d="M4 8h16l1 13H3zm4 2V6a4 4 0 0 1 8 0v4" />
+        </symbol>
+        <symbol id="dice" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <path d="M8 8h.2M12 12h.2M16 16h.2" stroke-width="3" />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 24 24">
+          <path d="m10 3 2 7 7 2-7 2-2 7-2-7-6-2 6-2zM19 2v5m-2.5-2.5h5" />
+        </symbol>
+        <symbol id="copyIcon" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="13" height="13" rx="3" />
+          <path d="M4 16H3V3h13v1" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path d="M12 2v14m-5-5 5 5 5-5M3 16v5h18v-5" />
+        </symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
